@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline';" />
+    <title>Max Orb</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+        color: #f3efe9;
+      }
+      .dock {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 14px;
+        padding: 12px;
+      }
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 340px;
+        min-width: 0;
+        padding: 12px 16px;
+        border-radius: 18px;
+        background: rgba(17, 19, 23, 0.88);
+        border: 1px solid rgba(255, 196, 138, 0.22);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        -webkit-app-region: drag;
+      }
+      .pill.hidden { display: none; }
+      .lines {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 5px 12px;
+        min-width: 0;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .who-you { color: #b0aaa2; font-weight: 500; }
+      .who-max { color: #ff8a3d; font-weight: 600; }
+      .text-you { color: #d4cec6; overflow-wrap: anywhere; }
+      .text-max { color: #f3efe9; font-weight: 600; overflow-wrap: anywhere; }
+      .cc-btn {
+        -webkit-app-region: no-drag;
+        background: transparent;
+        border: 1.5px solid #ff8a3d;
+        color: #ff8a3d;
+        border-radius: 6px;
+        padding: 2px 6px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .orb {
+        -webkit-app-region: no-drag;
+        width: 68px;
+        height: 68px;
+        border-radius: 999px;
+        border: 0;
+        flex-shrink: 0;
+        cursor: pointer;
+        background:
+          radial-gradient(circle at 28% 24%, #fff3df 0%, #ffc48a 20%, #ff8a3d 44%, rgba(226, 85, 122, 0.94) 74%, #59254c 98%);
+        box-shadow:
+          0 0 28px rgba(255, 138, 61, 0.5),
+          0 0 54px rgba(226, 85, 122, 0.25),
+          inset -6px -8px 18px rgba(90, 20, 62, 0.65);
+        animation: pulse 4s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.045); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dock">
+      <div id="pill" class="pill">
+        <div class="lines">
+          <span class="who-you">You</span>
+          <span class="text-you" id="line-you">Buksan mo ang Documents.</span>
+          <span class="who-max">Max</span>
+          <span class="text-max" id="line-max">Heto na ang mga file mo.</span>
+        </div>
+        <button id="cc-btn" type="button" class="cc-btn" title="Hide captions">CC</button>
+      </div>
+      <button id="orb" type="button" class="orb" title="Click to open setup or Documents"></button>
+    </div>
+
+    <script>
+      let showCaptions = true;
+      const pill = document.getElementById('pill');
+      const ccBtn = document.getElementById('cc-btn');
+      const orb = document.getElementById('orb');
+
+      function sync() {
+        pill.classList.toggle('hidden', !showCaptions);
+      }
+
+      ccBtn.addEventListener('click', async () => {
+        showCaptions = !showCaptions;
+        sync();
+        await window.maxDesktop?.setCaptions(showCaptions);
+      });
+
+      orb.addEventListener('click', async (e) => {
+        if (e.shiftKey) {
+          await window.maxDesktop?.openSetup();
+        } else {
+          await window.maxDesktop?.openDocuments();
+        }
+      });
+
+      window.maxDesktop?.onCaptionsState((on) => {
+        showCaptions = on;
+        sync();
+      });
+    </script>
+  </body>
+</html>

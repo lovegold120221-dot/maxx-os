@@ -27,7 +27,8 @@ export type Page =
   | 'VAULT'
   | 'BRAINS'
   | 'OBSERVER'
-  | 'CAMERA';
+  | 'CAMERA'
+  | 'MACOS';
 
 export interface PendingConfirmation {
   id: string;

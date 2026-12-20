@@ -1,5 +1,7 @@
 import express from 'express';
 import { GoogleGenAI } from '@google/genai';
+import JSZip from 'jszip';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer as createViteServer } from 'vite';
@@ -137,6 +139,40 @@ function buildSystemInstruction(params: {
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
+});
+
+app.get('/api/macos/download', async (_req, res) => {
+  try {
+    const macDir = path.resolve(__dirname, 'macos');
+    if (!fs.existsSync(macDir)) {
+      res.status(404).json({ error: 'macOS package files not found.' });
+      return;
+    }
+
+    const zip = new JSZip();
+    const walk = (dir: string, prefix: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+        if (entry.isDirectory()) {
+          walk(full, rel);
+        } else {
+          const content = fs.readFileSync(full);
+          zip.file(rel, content, rel.endsWith('.sh') ? { unixPermissions: '755' } : undefined);
+        }
+      }
+    };
+    walk(macDir, 'Max-OS-macOS');
+
+    const buf = await zip.generateAsync({ type: 'nodebuffer', platform: 'UNIX' });
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', 'attachment; filename="Max-OS-macOS-App.zip"');
+    res.setHeader('Content-Length', String(buf.length));
+    res.send(buf);
+  } catch (err) {
+    console.error('[/api/macos/download]', err);
+    res.status(500).json({ error: 'Could not package macOS app.' });
+  }
 });
 
 app.post('/api/chat', async (req, res) => {

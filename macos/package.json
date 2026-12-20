@@ -1,0 +1,67 @@
+{
+  "name": "max-os-macos",
+  "version": "0.7.3",
+  "description": "Max OS desktop voice companion for macOS with floating orb, bilingual captions, and system permission checks.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dmg",
+    "build:mac:arm64": "electron-builder --mac dmg --arm64",
+    "build:mac:x64": "electron-builder --mac dmg --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.maxos.app",
+    "productName": "Max OS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "setup.html",
+      "orb.html",
+      "README.md"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Max OS uses the microphone when you tap the orb to talk.",
+        "NSScreenCaptureUsageDescription": "Max OS uses screen recording only when you ask Max to look at your screen."
+      },
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "Max OS ${version}",
+      "backgroundColor": "#0B0C0E",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}

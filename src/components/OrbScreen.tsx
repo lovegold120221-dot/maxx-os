@@ -3,6 +3,7 @@ import {
   Captions,
   Code2,
   Globe,
+  Laptop,
   Mic,
   MicOff,
   Palette,
@@ -268,6 +269,14 @@ export function OrbScreen({
               >
                 <Code2 className="w-4 h-4 text-[#FF8A3D]" />
                 Code
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('MACOS')}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#15171B] border border-[#F3EFE9]/12 text-[13px] text-[#F3EFE9] hover:border-[#FF8A3D]/60 transition-colors cursor-pointer"
+              >
+                <Laptop className="w-4 h-4 text-[#FF8A3D]" />
+                Mac OS
               </button>
             </div>
 

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline';" />
+    <title>max</title>
+    <style>
+      :root {
+        --ink: #0b0c0e;
+        --surface: #15171b;
+        --hairline: rgba(243, 239, 233, 0.12);
+        --text: #f3efe9;
+        --muted: #b0aaa2;
+        --ember: #ff8a3d;
+        --amber: #ffc48a;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: var(--ink);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+      .titlebar {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-app-region: drag;
+        border-bottom: 1px solid rgba(243, 239, 233, 0.08);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .wrap {
+        padding: 26px 24px 24px;
+        height: calc(100% - 40px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .orb {
+        width: 128px;
+        height: 128px;
+        border-radius: 999px;
+        position: relative;
+        margin-bottom: 18px;
+        background:
+          radial-gradient(circle at 28% 24%, #fff3df 0%, #ffc48a 18%, #ff8a3d 42%, rgba(226, 85, 122, 0.92) 72%, #59254c 96%);
+        box-shadow:
+          0 0 42px rgba(255, 138, 61, 0.42),
+          0 0 80px rgba(226, 85, 122, 0.2),
+          inset -10px -12px 26px rgba(90, 20, 62, 0.6);
+        animation: breathe 4.6s ease-in-out infinite;
+      }
+      .orb::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 196, 138, 0.28);
+      }
+      @keyframes breathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 6px 0 22px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 16px;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid rgba(243, 239, 233, 0.08);
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+      }
+      .row:last-child { border-bottom: 0; }
+      .row:hover { background: rgba(255, 255, 255, 0.03); }
+      .icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+      .meta { flex: 1; min-width: 0; }
+      .label { font-size: 14px; font-weight: 600; }
+      .desc { font-size: 12px; color: var(--muted); margin-top: 1px; }
+      .status {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .status.ok::before {
+        content: "✓ ";
+        color: var(--ember);
+        font-weight: 700;
+      }
+      .toggle-card {
+        width: 100%;
+        margin-top: 12px;
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .cc-badge {
+        border: 1.5px solid var(--text);
+        border-radius: 6px;
+        padding: 2px 5px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .switch {
+        width: 40px;
+        height: 22px;
+        border-radius: 999px;
+        border: 0;
+        background: #2f333a;
+        position: relative;
+        cursor: pointer;
+        transition: background 180ms ease;
+        flex-shrink: 0;
+      }
+      .switch.on { background: var(--ember); }
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: #f3efe9;
+        transition: transform 180ms ease;
+      }
+      .switch.on::after { transform: translateX(18px); }
+      .spacer { flex: 1; }
+      .cta {
+        width: 100%;
+        border: 0;
+        border-radius: 14px;
+        background: var(--ember);
+        color: #0b0c0e;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 13px 20px;
+        cursor: pointer;
+        transition: background 160ms ease;
+      }
+      .cta:hover { background: var(--amber); }
+    </style>
+  </head>
+  <body>
+    <div class="titlebar">max</div>
+    <div class="wrap">
+      <div class="orb" aria-hidden="true"></div>
+      <h1>Set up Max OS</h1>
+      <p class="subtitle">Choose how Max works on your Mac.</p>
+
+      <div class="card">
+        <button class="row" type="button" data-perm="microphone">
+          <span class="icon">🎙</span>
+          <span class="meta">
+            <div class="label">Microphone</div>
+            <div class="desc">Talk to Max</div>
+          </span>
+          <span class="status" id="st-microphone">Allow</span>
+        </button>
+        <button class="row" type="button" data-perm="screen">
+          <span class="icon">🖥</span>
+          <span class="meta">
+            <div class="label">Screen Recording</div>
+            <div class="desc">Let Max see your screen</div>
+          </span>
+          <span class="status" id="st-screen">Allow</span>
+        </button>
+        <button class="row" type="button" data-perm="accessibility">
+          <span class="icon">◎</span>
+          <span class="meta">
+            <div class="label">Accessibility</div>
+            <div class="desc">Let Max click and type</div>
+          </span>
+          <span class="status" id="st-accessibility">Allow</span>
+        </button>
+      </div>
+
+      <div class="toggle-card">
+        <span class="cc-badge">CC</span>
+        <span class="label" style="flex:1">Conversation captions</span>
+        <button id="cc-toggle" type="button" class="switch on" aria-label="Conversation captions"></button>
+      </div>
+
+      <div class="spacer"></div>
+      <button id="start-btn" type="button" class="cta">Start Max</button>
+    </div>
+
+    <script>
+      let captions = true;
+      const ccBtn = document.getElementById('cc-toggle');
+      const startBtn = document.getElementById('start-btn');
+
+      function applyStatus(st) {
+        const mic = document.getElementById('st-microphone');
+        const scr = document.getElementById('st-screen');
+        const acc = document.getElementById('st-accessibility');
+        mic.textContent = st.microphone === 'granted' ? 'Allowed' : 'Allow';
+        mic.className = 'status' + (st.microphone === 'granted' ? ' ok' : '');
+        scr.textContent = st.screen === 'granted' ? 'Allowed' : 'Allow';
+        scr.className = 'status' + (st.screen === 'granted' ? ' ok' : '');
+        acc.textContent = st.accessibility ? 'Allowed' : 'Allow';
+        acc.className = 'status' + (st.accessibility ? ' ok' : '');
+      }
+
+      document.querySelectorAll('[data-perm]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const kind = btn.getAttribute('data-perm');
+          const next = await window.maxDesktop?.requestPermission(kind);
+          if (next) applyStatus(next);
+        });
+      });
+
+      ccBtn.addEventListener('click', async () => {
+        captions = !captions;
+        ccBtn.classList.toggle('on', captions);
+        await window.maxDesktop?.setCaptions(captions);
+      });
+
+      startBtn.addEventListener('click', async () => {
+        await window.maxDesktop?.startOrb({ captions });
+      });
+
+      window.maxDesktop?.getPermissions().then(applyStatus);
+    </script>
+  </body>
+</html>

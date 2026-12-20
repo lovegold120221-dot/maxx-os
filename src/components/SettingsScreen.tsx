@@ -260,6 +260,11 @@ export function SettingsScreen({
           value="Models for Operator, Vision, Studio & Coding"
           onClick={() => onNavigate('BRAINS')}
         />
+        <LinkRow
+          title="Max OS for Mac"
+          value="Desktop orb, captions & DMG kit"
+          onClick={() => onNavigate('MACOS')}
+        />
       </Section>
 
       <Section title="Create">

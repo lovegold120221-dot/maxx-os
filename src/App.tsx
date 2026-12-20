@@ -29,6 +29,7 @@ import { BrowserScreen } from './components/BrowserScreen';
 import { CodeScreen } from './components/CodeScreen';
 import { VaultScreen } from './components/VaultScreen';
 import { NotesScreen } from './components/NotesScreen';
+import { MacOSScreen } from './components/MacOSScreen';
 import {
   AboutScreen,
   BrainsScreen,
@@ -503,6 +504,9 @@ export function App() {
         onClose={() => setPage('HOME')}
       />
     );
+  }
+  if (page === 'MACOS') {
+    return <MacOSScreen onClose={() => setPage('HOME')} />;
   }
 
   // Settings & sub-pages
