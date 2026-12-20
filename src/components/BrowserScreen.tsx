@@ -138,18 +138,18 @@ export function BrowserScreen({
       </div>
 
       {/* Address & Actions */}
-      <div className="flex items-center gap-2 px-3 py-2 bg-[#15171B] border-b border-[#F3EFE9]/10">
-        <form onSubmit={handleSubmit} className="flex-1 flex items-center gap-2">
+      <div className="flex items-center gap-2 px-3 py-2 bg-[#15171B] border-b border-[#F3EFE9]/10 min-w-0">
+        <form onSubmit={handleSubmit} className="flex-1 min-w-0 flex items-center gap-2">
           <input
             type="text"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder="Address or search"
-            className="flex-1 rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3.5 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none focus:border-[#FF8A3D]"
+            className="flex-1 min-w-0 rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3.5 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none focus:border-[#FF8A3D]"
           />
           <button
             type="submit"
-            className="px-3.5 py-2 rounded-xl bg-[#FF8A3D] text-[#0B0C0E] text-[13px] font-semibold cursor-pointer"
+            className="shrink-0 px-3.5 py-2 rounded-xl bg-[#FF8A3D] text-[#0B0C0E] text-[13px] font-semibold cursor-pointer"
           >
             Go
           </button>
@@ -158,7 +158,7 @@ export function BrowserScreen({
           type="button"
           aria-label="Reload"
           onClick={() => setReloadKey((k) => k + 1)}
-          className="p-2 rounded-xl text-[#B0AAA2] hover:bg-[#1C1F24] cursor-pointer"
+          className="shrink-0 p-2 rounded-xl text-[#B0AAA2] hover:bg-[#1C1F24] cursor-pointer"
         >
           <RefreshCw className="w-4 h-4" />
         </button>
@@ -166,7 +166,7 @@ export function BrowserScreen({
           type="button"
           aria-label="History"
           onClick={() => setShowHistory((v) => !v)}
-          className={`p-2 rounded-xl cursor-pointer ${
+          className={`shrink-0 p-2 rounded-xl cursor-pointer ${
             showHistory ? 'bg-[#1C1F24] text-[#FF8A3D]' : 'text-[#B0AAA2] hover:bg-[#1C1F24]'
           }`}
         >
@@ -175,7 +175,7 @@ export function BrowserScreen({
         <button
           type="button"
           onClick={onClose}
-          className="px-3 py-2 rounded-xl text-[13px] text-[#B0AAA2] hover:bg-[#1C1F24] hover:text-[#F3EFE9] cursor-pointer"
+          className="shrink-0 px-3 py-2 rounded-xl text-[13px] text-[#B0AAA2] hover:bg-[#1C1F24] hover:text-[#F3EFE9] cursor-pointer"
         >
           Close
         </button>
@@ -215,9 +215,9 @@ export function BrowserScreen({
                     key={`${h.url}_${h.timestamp}`}
                     type="button"
                     onClick={() => navigate(h.url)}
-                    className="w-full text-left p-3 rounded-xl bg-[#15171B] border border-[#F3EFE9]/10 hover:border-[#FF8A3D]/50 cursor-pointer"
+                    className="w-full text-left p-3 rounded-xl bg-[#15171B] border border-[#F3EFE9]/10 hover:border-[#FF8A3D]/50 cursor-pointer overflow-hidden min-w-0"
                   >
-                    <div className="text-[14px] text-[#F3EFE9]">{h.title}</div>
+                    <div className="text-[14px] text-[#F3EFE9] truncate">{h.title}</div>
                     <div className="text-[12px] text-[#8C867F] truncate">{h.url}</div>
                   </button>
                 ))}
@@ -233,13 +233,13 @@ export function BrowserScreen({
               sandbox="allow-scripts allow-same-origin allow-forms"
               className="flex-1 w-full border-0 bg-[#15171B]"
             />
-            <div className="px-4 py-2 bg-[#15171B] border-t border-[#F3EFE9]/10 flex items-center justify-between text-[12px] text-[#8C867F]">
-              <span>Some sites block embedded frames for security.</span>
+            <div className="px-4 py-2 bg-[#15171B] border-t border-[#F3EFE9]/10 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#8C867F]">
+              <span className="min-w-0 break-words">Some sites block embedded frames for security.</span>
               <a
                 href={activeTab.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#FF8A3D] hover:underline"
+                className="shrink-0 inline-flex items-center gap-1 text-[#FF8A3D] hover:underline"
               >
                 Open externally
                 <ExternalLink className="w-3 h-3" />

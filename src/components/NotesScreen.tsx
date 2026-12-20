@@ -96,13 +96,15 @@ export function NotesScreen({
             {[...facts].reverse().map((n) => (
               <div
                 key={n.id}
-                className="flex items-center gap-3 py-2 border-b border-[#F3EFE9]/10 last:border-0"
+                className="flex items-start gap-3 py-2 border-b border-[#F3EFE9]/10 last:border-0 min-w-0"
               >
-                <span className="flex-1 text-[15px] text-[#F3EFE9]">{n.text}</span>
+                <span className="flex-1 min-w-0 text-[15px] text-[#F3EFE9] break-words [overflow-wrap:anywhere]">
+                  {n.text}
+                </span>
                 <button
                   type="button"
                   onClick={() => handleDelete(n.id)}
-                  className="text-[13px] text-[#FF8A8A] hover:underline cursor-pointer"
+                  className="shrink-0 text-[13px] text-[#FF8A8A] hover:underline cursor-pointer"
                 >
                   Delete
                 </button>

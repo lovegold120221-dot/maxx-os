@@ -19,11 +19,11 @@ function UsageBlock({ title, u }: { title: string; u: UsageStats }) {
         About ${u.estimatedCostUsd.toFixed(3)}
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[13px] font-mono-code text-[#B0AAA2] tabular-nums">
-        <div>Audio in: {u.audioInTokens}</div>
-        <div>Audio out: {u.audioOutTokens}</div>
-        <div>Text in: {u.textInTokens}</div>
-        <div>Text out: {u.textOutTokens}</div>
-        <div>Images: {u.videoInTokens}</div>
+        <div className="min-w-0 break-words">Audio in: {u.audioInTokens}</div>
+        <div className="min-w-0 break-words">Audio out: {u.audioOutTokens}</div>
+        <div className="min-w-0 break-words">Text in: {u.textInTokens}</div>
+        <div className="min-w-0 break-words">Text out: {u.textOutTokens}</div>
+        <div className="min-w-0 break-words">Images: {u.videoInTokens}</div>
       </div>
     </Section>
   );
@@ -73,7 +73,7 @@ export function DiagnosticsScreen({ onBack }: { onBack: () => void }) {
           <Note>Last {entries.length} actions, p50 / p90 in milliseconds.</Note>
           <div className="space-y-1.5 font-mono-code text-[12px] text-[#B0AAA2] tabular-nums">
             {stats.map((s) => (
-              <div key={s.tool}>
+              <div key={s.tool} className="break-words [overflow-wrap:anywhere]">
                 {s.tool} · {s.count}× · {s.p50} / {s.p90} ms
               </div>
             ))}
@@ -173,15 +173,15 @@ export function BrainsScreen({ onBack }: { onBack: () => void }) {
       </Section>
       <Section title="Roles">
         {Object.entries(roles).map(([role, value]) => (
-          <div key={role} className="flex items-center justify-between gap-4 py-1.5">
-            <div>
-              <div className="text-[15px] text-[#F3EFE9]">{role}</div>
-              <div className="text-[12px] text-[#8C867F]">Uses approved server model</div>
+          <div key={role} className="flex items-center justify-between gap-4 py-1.5 min-w-0">
+            <div className="min-w-0">
+              <div className="text-[15px] text-[#F3EFE9] break-words">{role}</div>
+              <div className="text-[12px] text-[#8C867F] break-words">Uses approved server model</div>
             </div>
             <select
               value={value}
               onChange={(e) => setRoles((prev) => ({ ...prev, [role]: e.target.value }))}
-              className="rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-1.5 text-[13px] text-[#F3EFE9]"
+              className="shrink-0 max-w-[55%] min-w-0 rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-1.5 text-[13px] text-[#F3EFE9]"
             >
               <option value="Auto (Built-in)">Auto (Built-in)</option>
               <option value="Quick">Quick</option>
@@ -267,12 +267,14 @@ export function ObserverScreen({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="min-h-full max-w-2xl mx-auto px-4 sm:px-6 py-4 space-y-4 pb-12">
-      <div className="flex items-center justify-between">
-        <ScreenHeader title="MAX Capability Observer" onBack={onBack} />
+      <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="min-w-0 flex-1">
+          <ScreenHeader title="MAX Capability Observer" onBack={onBack} />
+        </div>
         <button
           type="button"
           onClick={() => setUnlocked(false)}
-          className="px-3 py-1.5 rounded-xl border border-[#F3EFE9]/20 text-[13px] text-[#F3EFE9] cursor-pointer"
+          className="shrink-0 px-3 py-1.5 rounded-xl border border-[#F3EFE9]/20 text-[13px] text-[#F3EFE9] cursor-pointer"
         >
           Lock
         </button>
@@ -310,7 +312,7 @@ export function ObserverScreen({ onBack }: { onBack: () => void }) {
         </div>
       </Section>
 
-      <pre className="max-card p-4 text-[12px] font-mono-code text-[#B0AAA2] overflow-x-auto whitespace-pre-wrap">
+      <pre className="max-card p-4 text-[12px] font-mono-code text-[#B0AAA2] overflow-x-auto whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
         {report}
       </pre>
 
@@ -330,7 +332,7 @@ export function ObserverScreen({ onBack }: { onBack: () => void }) {
                 <select
                   value={r.status}
                   onChange={(e) => setStatus(r.id, e.target.value as GapStatus)}
-                  className="rounded-lg bg-[#0B0C0E] border border-[#F3EFE9]/15 px-2 py-1 text-[12px] text-[#F3EFE9]"
+                  className="shrink-0 max-w-[45%] rounded-lg bg-[#0B0C0E] border border-[#F3EFE9]/15 px-2 py-1 text-[12px] text-[#F3EFE9]"
                 >
                   {ALL_GAP_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -406,7 +408,7 @@ export function CameraScreen({
         </button>
       </div>
       <div className="p-5 bg-black/80 text-center space-y-3">
-        <p className="text-[16px] text-[#F3EFE9]">
+        <p className="text-[16px] text-[#F3EFE9] break-words [overflow-wrap:anywhere]">
           {caption || `${name} can see this. Ask away.`}
         </p>
         <button

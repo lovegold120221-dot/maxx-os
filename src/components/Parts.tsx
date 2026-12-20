@@ -5,16 +5,16 @@ import type { VoiceId } from '../core/types';
 
 export function ScreenHeader({ title, onBack }: { title: string; onBack: () => void }) {
   return (
-    <div className="flex items-center gap-2 py-2">
+    <div className="flex items-center gap-2 py-2 min-w-0">
       <button
         type="button"
         onClick={onBack}
         aria-label="Back"
-        className="w-10 h-10 rounded-xl flex items-center justify-center text-[#F3EFE9] hover:bg-[#1C1F24] transition-colors cursor-pointer"
+        className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-[#F3EFE9] hover:bg-[#1C1F24] transition-colors cursor-pointer"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
-      <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F3EFE9]">
+      <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F3EFE9] min-w-0 break-words">
         {title}
       </h1>
     </div>
@@ -23,8 +23,8 @@ export function ScreenHeader({ title, onBack }: { title: string; onBack: () => v
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="max-card p-4 sm:p-5 space-y-3.5">
-      <h2 className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#8C867F]">
+    <section className="max-card p-4 sm:p-5 space-y-3.5 overflow-hidden">
+      <h2 className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#8C867F] break-words">
         {title}
       </h2>
       {children}
@@ -45,10 +45,14 @@ export function LinkRow({
     <button
       type="button"
       onClick={onClick}
-      className="w-full min-h-[48px] flex items-center gap-3 text-left py-1.5 rounded-xl hover:bg-[#1C1F24]/70 px-2 -mx-2 transition-colors cursor-pointer"
+      className="w-full min-h-[48px] flex items-center gap-3 text-left py-1.5 rounded-xl hover:bg-[#1C1F24]/70 px-2 transition-colors cursor-pointer min-w-0 overflow-hidden"
     >
-      <span className="flex-1 text-[16px] text-[#F3EFE9]">{title}</span>
-      {value && <span className="text-[14px] text-[#B0AAA2] whitespace-nowrap">{value}</span>}
+      <span className="flex-1 min-w-0 text-[16px] text-[#F3EFE9] break-words">{title}</span>
+      {value && (
+        <span className="max-w-[52%] min-w-0 text-right text-[14px] text-[#B0AAA2] break-words leading-snug">
+          {value}
+        </span>
+      )}
       <ChevronRight className="w-4 h-4 text-[#8C867F] shrink-0" />
     </button>
   );
@@ -64,8 +68,8 @@ export function SwitchRow({
   onChange: (on: boolean) => void;
 }) {
   return (
-    <label className="w-full flex items-center justify-between gap-4 py-1 cursor-pointer select-none">
-      <span className="text-[16px] text-[#F3EFE9]">{title}</span>
+    <label className="w-full flex items-center justify-between gap-4 py-1 cursor-pointer select-none min-w-0">
+      <span className="flex-1 min-w-0 text-[16px] text-[#F3EFE9] break-words">{title}</span>
       <button
         type="button"
         role="switch"
@@ -93,7 +97,11 @@ export function Note({
   children: ReactNode;
   className?: string;
 }) {
-  return <p className={`text-[13px] leading-relaxed text-[#B0AAA2] ${className}`}>{children}</p>;
+  return (
+    <p className={`text-[13px] leading-relaxed text-[#B0AAA2] break-words [overflow-wrap:anywhere] ${className}`}>
+      {children}
+    </p>
+  );
 }
 
 export function BarButton({
@@ -111,14 +119,14 @@ export function BarButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex-1 flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl transition-colors cursor-pointer ${
+      className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl transition-colors cursor-pointer overflow-hidden ${
         active
           ? 'text-[#FF8A3D] bg-[#FF8A3D]/10'
           : 'text-[#B0AAA2] hover:bg-[#1C1F24] hover:text-[#F3EFE9]'
       }`}
     >
       {icon}
-      <span className="text-[12px] font-medium whitespace-nowrap">{label}</span>
+      <span className="text-[12px] font-medium max-w-full truncate">{label}</span>
     </button>
   );
 }
@@ -170,13 +178,15 @@ export function VoicePicker({
               type="button"
               disabled={disabled}
               onClick={() => onChange(v.id)}
-              className="flex-1 text-left cursor-pointer disabled:opacity-50"
+              className="flex-1 min-w-0 text-left cursor-pointer disabled:opacity-50"
             >
-              <div className="flex items-center gap-2">
-                <span className="text-[16px] font-semibold text-[#F3EFE9]">{v.displayName}</span>
-                {isSelected && <Check className="w-4 h-4 text-[#FF8A3D]" />}
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[16px] font-semibold text-[#F3EFE9] break-words">
+                  {v.displayName}
+                </span>
+                {isSelected && <Check className="w-4 h-4 text-[#FF8A3D] shrink-0" />}
               </div>
-              <div className="text-[13px] text-[#B0AAA2]">{v.vibe}</div>
+              <div className="text-[13px] text-[#B0AAA2] break-words">{v.vibe}</div>
             </button>
             <button
               type="button"

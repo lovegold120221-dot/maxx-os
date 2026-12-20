@@ -108,10 +108,10 @@ export function SettingsScreen({
                     : 'bg-[#0B0C0E]/50 border-[#F3EFE9]/10 hover:border-[#F3EFE9]/25'
                 }`}
               >
-                <div className={`text-[14px] font-semibold ${active ? 'text-[#FF8A3D]' : 'text-[#F3EFE9]'}`}>
+                <div className={`text-[14px] font-semibold break-words ${active ? 'text-[#FF8A3D]' : 'text-[#F3EFE9]'}`}>
                   {t.label}
                 </div>
-                <div className="text-[12px] text-[#B0AAA2] mt-0.5">{t.detail}</div>
+                <div className="text-[12px] text-[#B0AAA2] mt-0.5 break-words">{t.detail}</div>
               </button>
             );
           })}
@@ -194,8 +194,8 @@ export function SettingsScreen({
             onChange={() => onUpdateSettings({ controlMode: 'APPROVAL' as ControlMode })}
             className="mt-1 accent-[#FF8A3D]"
           />
-          <div>
-            <div className="text-[15px] font-semibold text-[#F3EFE9]">
+          <div className="min-w-0 flex-1">
+            <div className="text-[15px] font-semibold text-[#F3EFE9] break-words">
               Ask me first (recommended)
             </div>
             <Note>
@@ -214,8 +214,8 @@ export function SettingsScreen({
             }}
             className="mt-1 accent-[#FF8A3D]"
           />
-          <div>
-            <div className="text-[15px] font-semibold text-[#F3EFE9]">Full control</div>
+          <div className="min-w-0 flex-1">
+            <div className="text-[15px] font-semibold text-[#F3EFE9] break-words">Full control</div>
             <Note>
               Max acts without asking. Hard blocks still apply for protected screens, permissions,
               and invented passwords.
@@ -349,8 +349,8 @@ export function SettingsScreen({
 
       {confirmAuto && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
-          <div className="max-menu max-w-md w-full p-6 space-y-4">
-            <h3 className="font-display text-xl font-semibold text-[#F3EFE9]">
+          <div className="max-menu max-w-md w-full p-6 space-y-4 overflow-hidden">
+            <h3 className="font-display text-xl font-semibold text-[#F3EFE9] break-words">
               Give {voice.displayName} full control?
             </h3>
             <Note>
@@ -383,8 +383,8 @@ export function SettingsScreen({
 
       {confirmShutdown && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
-          <div className="max-menu max-w-md w-full p-6 space-y-4">
-            <h3 className="font-display text-xl font-semibold text-[#F3EFE9]">
+          <div className="max-menu max-w-md w-full p-6 space-y-4 overflow-hidden">
+            <h3 className="font-display text-xl font-semibold text-[#F3EFE9] break-words">
               Shut down Max OS?
             </h3>
             <Note>

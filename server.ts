@@ -7,12 +7,73 @@ import { createServer as createViteServer } from 'vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-});
-
 const MODEL = 'gemini-helium';
+
+class MissingKeyError extends Error {
+  constructor() {
+    super('The assistant service is not configured yet.');
+    this.name = 'MissingKeyError';
+  }
+}
+
+function getGeminiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    throw new MissingKeyError();
+  }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  });
+}
+
+function formatApiError(err: unknown, fallback: string): { status: number; message: string } {
+  if (err instanceof MissingKeyError) {
+    return { status: 503, message: err.message };
+  }
+  const anyErr = err as { status?: number; statusCode?: number; message?: string; name?: string } | null;
+  const status = anyErr?.status ?? anyErr?.statusCode;
+  const rawMsg = anyErr?.message ?? '';
+
+  if (
+    status === 403 ||
+    anyErr?.name === 'PermissionDeniedError' ||
+    /insufficient_scope|PERMISSION_DENIED|API_KEY_INVALID/i.test(rawMsg)
+  ) {
+    return {
+      status: 403,
+      message: 'Access to the assistant service was denied.',
+    };
+  }
+  if (status === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(rawMsg)) {
+    return {
+      status: 429,
+      message: 'Assistant quota reached. Please try again in a moment.',
+    };
+  }
+  if (rawMsg && !rawMsg.includes('httpMeta')) {
+    return { status: 502, message: rawMsg };
+  }
+  return { status: 502, message: fallback };
+}
+
+function parseJsonOutput<T>(raw: string | undefined, fallback: T): T {
+  const trimmed = (raw ?? '').trim();
+  if (!trimmed) return fallback;
+  try {
+    return JSON.parse(trimmed) as T;
+  } catch {
+    const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+    if (fenced?.[1]) {
+      try {
+        return JSON.parse(fenced[1]) as T;
+      } catch {
+        // fall through
+      }
+    }
+    return fallback;
+  }
+}
 
 const app = express();
 app.use(express.json({ limit: '2mb' }));
@@ -112,6 +173,7 @@ app.post('/api/chat', async (req, res) => {
       ? `Recent conversation:\n${transcript}\n\nUser: ${message.trim().slice(0, 2000)}`
       : message.trim().slice(0, 2000);
 
+    const ai = getGeminiClient();
     const interaction = await ai.interactions.create({
       model: MODEL,
       input: promptInput,
@@ -182,9 +244,9 @@ app.post('/api/chat', async (req, res) => {
       usage: { textInTokens, textOutTokens },
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unable to reach assistant service.';
-    console.error('[/api/chat]', err);
-    res.status(502).json({ error: message });
+    const { status, message } = formatApiError(err, 'Unable to reach assistant service.');
+    console.error('[/api/chat]', err instanceof MissingKeyError ? err.message : err);
+    res.status(status).json({ error: message });
   }
 });
 
@@ -211,6 +273,7 @@ app.post('/api/studio/generate', async (req, res) => {
 
     const sys = instructionsByKind[String(kind)] ?? instructionsByKind.drawing;
 
+    const ai = getGeminiClient();
     const interaction = await ai.interactions.create({
       model: MODEL,
       input: prompt.trim().slice(0, 1000),
@@ -223,8 +286,7 @@ app.post('/api/studio/generate', async (req, res) => {
       },
     });
 
-    const raw = interaction.output_text?.trim() || '{}';
-    const spec = JSON.parse(raw);
+    const spec = parseJsonOutput<Record<string, unknown>>(interaction.output_text, {});
 
     // Convert sheet cells array into map expected by our Formula evaluator
     if (kind === 'sheet' && Array.isArray(spec.sheets)) {
@@ -247,9 +309,9 @@ app.post('/api/studio/generate', async (req, res) => {
 
     res.json({ kind, spec });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unable to generate Studio item.';
-    console.error('[/api/studio/generate]', err);
-    res.status(502).json({ error: message });
+    const { status, message } = formatApiError(err, 'Unable to generate Studio item.');
+    console.error('[/api/studio/generate]', err instanceof MissingKeyError ? err.message : err);
+    res.status(status).json({ error: message });
   }
 });
 
@@ -261,6 +323,7 @@ app.post('/api/code/generate', async (req, res) => {
       return;
     }
 
+    const ai = getGeminiClient();
     const interaction = await ai.interactions.create({
       model: MODEL,
       input: prompt.trim().slice(0, 1500),
@@ -293,7 +356,10 @@ app.post('/api/code/generate', async (req, res) => {
       },
     });
 
-    const parsed = JSON.parse(interaction.output_text?.trim() || '{}');
+    const parsed = parseJsonOutput<{ name?: string; files?: unknown[] }>(
+      interaction.output_text,
+      {}
+    );
     res.json({
       id: `proj_${Date.now()}`,
       name: String(parsed.name || 'Generated App').slice(0, 48),
@@ -302,9 +368,9 @@ app.post('/api/code/generate', async (req, res) => {
       updatedAt: Date.now(),
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unable to generate code project.';
-    console.error('[/api/code/generate]', err);
-    res.status(502).json({ error: message });
+    const { status, message } = formatApiError(err, 'Unable to generate code project.');
+    console.error('[/api/code/generate]', err instanceof MissingKeyError ? err.message : err);
+    res.status(status).json({ error: message });
   }
 });
 
@@ -319,7 +385,7 @@ async function start() {
     });
   } else {
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
+      server: { middlewareMode: true, hmr: false, allowedHosts: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);

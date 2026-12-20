@@ -55,11 +55,13 @@ function ConfirmCard({
   onAnswer: (id: string, approved: boolean) => void;
 }) {
   return (
-    <div className="w-full max-w-md rounded-[18px] bg-[#1C1F24] border border-[#FF8A3D] p-4 space-y-3 text-left">
-      <div className="text-[12px] font-medium text-[#FF8A3D]">{name} needs your OK</div>
-      <div className="text-[16px] font-semibold text-[#F3EFE9]">{confirmation.question}</div>
+    <div className="w-full max-w-md rounded-[18px] bg-[#1C1F24] border border-[#FF8A3D] p-4 space-y-3 text-left overflow-hidden min-w-0">
+      <div className="text-[12px] font-medium text-[#FF8A3D] break-words">{name} needs your OK</div>
+      <div className="text-[16px] font-semibold text-[#F3EFE9] break-words [overflow-wrap:anywhere]">
+        {confirmation.question}
+      </div>
       {confirmation.requiresApproveTap && (
-        <div className="text-[12px] text-[#B0AAA2]">
+        <div className="text-[12px] text-[#B0AAA2] break-words">
           Payments require an explicit tap on Approve before anything runs.
         </div>
       )}
@@ -129,7 +131,7 @@ export function OrbScreen({
       <header className="flex items-center gap-3 py-2">
         <Wordmark size={24} />
         <div className="flex-1 flex justify-end min-w-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#15171B] border border-[#F3EFE9]/12 max-w-full">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#15171B] border border-[#F3EFE9]/12 max-w-full min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF8A3D] shrink-0" />
             <span className="text-[12px] font-medium text-[#F3EFE9] truncate">
               {statusLabel(name, state)}
@@ -168,30 +170,34 @@ export function OrbScreen({
         />
 
         {state.error && (
-          <p className="text-[15px] text-[#FF8A8A] max-w-md leading-relaxed">{state.error}</p>
+          <p className="text-[15px] text-[#FF8A8A] max-w-md w-full leading-relaxed break-words [overflow-wrap:anywhere]">
+            {state.error}
+          </p>
         )}
 
         {state.active ? (
-          <div className="w-full flex flex-col items-center gap-3.5">
+          <div className="w-full min-w-0 flex flex-col items-center gap-3.5">
             {state.takenOver ? (
-              <p className="text-[14px] text-[#FF8A3D]">
+              <p className="text-[14px] text-[#FF8A3D] max-w-full break-words">
                 Actions stopped. Send a new request or resume from here.
               </p>
             ) : (
               state.activity && (
-                <p className="text-[14px] text-[#FF8A3D]">{state.activity}</p>
+                <p className="text-[14px] text-[#FF8A3D] max-w-full break-words [overflow-wrap:anywhere]">
+                  {state.activity}
+                </p>
               )
             )}
 
             {(showCaptions || state.textOnly) && (
-              <div className="w-full max-w-xl space-y-3">
+              <div className="w-full max-w-xl min-w-0 space-y-3">
                 {state.userLine && (
-                  <div className="inline-block max-w-full px-4 py-2.5 rounded-[18px] bg-[#15171B] border border-[#F3EFE9]/12 text-[14px] text-[#B0AAA2] text-left">
+                  <div className="inline-block max-w-full px-4 py-2.5 rounded-[18px] bg-[#15171B] border border-[#F3EFE9]/12 text-[14px] text-[#B0AAA2] text-left break-words [overflow-wrap:anywhere] overflow-hidden">
                     {state.userLine}
                   </div>
                 )}
                 {state.captions.length > 0 && (
-                  <p className="text-[17px] font-medium text-[#F3EFE9] leading-relaxed">
+                  <p className="text-[17px] font-medium text-[#F3EFE9] leading-relaxed break-words [overflow-wrap:anywhere]">
                     <span className="text-[#FF8A3D] mr-2">{name}</span>
                     {state.captions.join(' ')}
                   </p>
@@ -285,7 +291,7 @@ export function OrbScreen({
                     key={prompt}
                     type="button"
                     onClick={() => setDraft(prompt)}
-                    className="px-3.5 py-2 rounded-full bg-[#15171B] border border-[#F3EFE9]/12 text-[13px] text-[#F3EFE9] hover:border-[#FF8A3D]/50 transition-colors cursor-pointer"
+                    className="px-3.5 py-2 rounded-full bg-[#15171B] border border-[#F3EFE9]/12 text-[13px] text-[#F3EFE9] text-left max-w-full break-words hover:border-[#FF8A3D]/50 transition-colors cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -298,19 +304,22 @@ export function OrbScreen({
 
       {/* Bottom Input + Session Action Bar */}
       <footer className="space-y-2 pb-2">
-        <form onSubmit={handleSubmit} className="relative flex items-center">
+        <form
+          onSubmit={handleSubmit}
+          className="flex items-center gap-2 rounded-[18px] bg-[#15171B] border border-[#F3EFE9]/15 p-1.5 pl-4 focus-within:border-[#FF8A3D]"
+        >
           <input
             type="text"
             value={draft}
             onChange={(e) => setDraft(e.target.value.slice(0, 1000))}
             placeholder={state.active ? 'Steer Max' : 'Message Max'}
             aria-label={state.active ? 'Steer Max' : 'Message Max'}
-            className="w-full rounded-[18px] bg-[#15171B] border border-[#F3EFE9]/15 px-4 py-3.5 pr-20 text-[15px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none focus:border-[#FF8A3D]"
+            className="flex-1 min-w-0 bg-transparent py-2 text-[15px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none"
           />
           <button
             type="submit"
             disabled={!canSend}
-            className="absolute right-2 px-3.5 py-2 rounded-xl text-[14px] font-semibold text-[#FF8A3D] disabled:text-[#8C867F] hover:bg-[#1C1F24] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+            className="shrink-0 px-3.5 py-2 rounded-xl text-[14px] font-semibold text-[#FF8A3D] disabled:text-[#8C867F] hover:bg-[#1C1F24] transition-colors cursor-pointer inline-flex items-center gap-1.5"
           >
             <Send className="w-4 h-4" />
             Send

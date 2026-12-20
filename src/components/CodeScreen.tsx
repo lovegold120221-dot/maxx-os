@@ -137,8 +137,8 @@ export function CodeScreen({
 
   return (
     <div className="h-screen flex flex-col bg-[#0B0C0E] text-[#F3EFE9]">
-      <header className="flex items-center gap-3 px-4 py-2.5 bg-[#15171B] border-b border-[#F3EFE9]/10">
-        <span className="font-semibold text-[15px]">Max Studio · Code</span>
+      <header className="flex items-center gap-3 px-4 py-2.5 bg-[#15171B] border-b border-[#F3EFE9]/10 min-w-0">
+        <span className="font-semibold text-[15px] min-w-0 truncate">Max Studio · Code</span>
         <div className="flex-1" />
         {project && (
           <button
@@ -147,7 +147,7 @@ export function CodeScreen({
               setPreview((v) => !v);
               setEditing(false);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1C1F24] text-[13px] text-[#FF8A3D] cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1C1F24] text-[13px] text-[#FF8A3D] cursor-pointer"
           >
             {preview ? <FileCode2 className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             {preview ? 'Files' : 'Preview'}
@@ -156,7 +156,7 @@ export function CodeScreen({
         <button
           type="button"
           onClick={onClose}
-          className="px-3 py-1.5 rounded-xl text-[13px] text-[#B0AAA2] hover:bg-[#1C1F24] cursor-pointer"
+          className="shrink-0 px-3 py-1.5 rounded-xl text-[13px] text-[#B0AAA2] hover:bg-[#1C1F24] cursor-pointer"
         >
           Close
         </button>
@@ -164,19 +164,19 @@ export function CodeScreen({
 
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 px-4 py-2 bg-[#0B0C0E] border-b border-[#F3EFE9]/10"
+        className="flex items-center gap-2 px-4 py-2 bg-[#0B0C0E] border-b border-[#F3EFE9]/10 min-w-0"
       >
         <input
           type="text"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Ask Max to build a web app…"
-          className="flex-1 rounded-xl bg-[#15171B] border border-[#F3EFE9]/15 px-3.5 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none focus:border-[#FF8A3D]"
+          className="flex-1 min-w-0 rounded-xl bg-[#15171B] border border-[#F3EFE9]/15 px-3.5 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none focus:border-[#FF8A3D]"
         />
         <button
           type="submit"
           disabled={busy || !prompt.trim()}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF8A3D] text-[#0B0C0E] text-[13px] font-semibold disabled:opacity-40 cursor-pointer"
+          className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF8A3D] text-[#0B0C0E] text-[13px] font-semibold disabled:opacity-40 cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5" />
           {busy ? 'Building…' : 'Build'}
@@ -268,7 +268,7 @@ export function CodeScreen({
       )}
 
       {status && (
-        <div className="px-4 py-1.5 text-[12px] text-[#FFC48A] bg-[#15171B] border-b border-[#F3EFE9]/10">
+        <div className="px-4 py-1.5 text-[12px] text-[#FFC48A] bg-[#15171B] border-b border-[#F3EFE9]/10 break-words [overflow-wrap:anywhere]">
           {status}
         </div>
       )}
@@ -295,7 +295,7 @@ export function CodeScreen({
           <div className="h-full overflow-auto p-4 font-mono-code text-[13px] leading-6">
             {(file?.content ?? '').split('\n').map((line, i) => (
               <div key={i} className="flex gap-4 hover:bg-[#15171B]">
-                <span className="w-8 text-right text-[#8C867F] select-none tabular-nums">
+                <span className="w-8 shrink-0 text-right text-[#8C867F] select-none tabular-nums">
                   {i + 1}
                 </span>
                 <pre className="m-0 whitespace-pre text-[#F3EFE9]">{line || ' '}</pre>

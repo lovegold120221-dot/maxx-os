@@ -44,6 +44,7 @@ body,
 #root {
   height: 100%;
   margin: 0;
+  overflow-x: hidden;
   background-color: var(--max-ink);
   color: var(--max-text);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
@@ -61,12 +62,18 @@ body,
   background-color: var(--max-surface);
   border: 1px solid var(--max-hairline);
   border-radius: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .max-menu {
   background-color: var(--max-menu);
   border: 1px solid var(--max-hairline);
   border-radius: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Custom calm dark scrollbars */

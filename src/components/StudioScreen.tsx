@@ -206,7 +206,7 @@ export function StudioScreen({
         <span className="text-[14px] font-semibold text-[#F3EFE9] whitespace-nowrap">
           Max Studio
         </span>
-        <div className="flex items-center gap-1 bg-[#0B0C0E] p-1 rounded-xl">
+        <div className="flex items-center gap-1 bg-[#0B0C0E] p-1 rounded-xl max-w-full overflow-x-auto">
           {MODES.map((m) => {
             const active = current.kind === m.id;
             return (
@@ -244,19 +244,19 @@ export function StudioScreen({
       {/* AI Create Bar */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 px-4 py-2 border-b border-[#F3EFE9]/10 bg-[#0B0C0E]"
+        className="flex items-center gap-2 px-4 py-2 border-b border-[#F3EFE9]/10 bg-[#0B0C0E] min-w-0"
       >
         <input
           type="text"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder={`Describe a ${current.kind === 'image' ? 'drawing' : current.kind} for Max to create…`}
-          className="flex-1 rounded-xl bg-[#15171B] border border-[#F3EFE9]/15 px-3.5 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none focus:border-[#FF8A3D]"
+          className="flex-1 min-w-0 rounded-xl bg-[#15171B] border border-[#F3EFE9]/15 px-3.5 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F] focus:outline-none focus:border-[#FF8A3D]"
         />
         <button
           type="submit"
           disabled={busy || !prompt.trim()}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF8A3D] text-[#0B0C0E] text-[13px] font-semibold disabled:opacity-40 hover:bg-[#FFC48A] cursor-pointer whitespace-nowrap"
+          className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF8A3D] text-[#0B0C0E] text-[13px] font-semibold disabled:opacity-40 hover:bg-[#FFC48A] cursor-pointer whitespace-nowrap"
         >
           <Sparkles className="w-3.5 h-3.5" />
           {busy ? 'Creating…' : 'Create'}
@@ -264,7 +264,7 @@ export function StudioScreen({
       </form>
 
       {status && (
-        <div className="px-4 py-1.5 text-[12px] text-[#FFC48A] bg-[#15171B] border-b border-[#F3EFE9]/10">
+        <div className="px-4 py-1.5 text-[12px] text-[#FFC48A] bg-[#15171B] border-b border-[#F3EFE9]/10 break-words [overflow-wrap:anywhere]">
           {status}
         </div>
       )}
@@ -281,7 +281,7 @@ export function StudioScreen({
       </div>
 
       {/* Bottom Action Bar */}
-      <footer className="flex items-center justify-around px-2 py-2 border-t border-[#F3EFE9]/10 bg-[#15171B]">
+      <footer className="flex flex-wrap items-center justify-around gap-1 px-2 py-2 border-t border-[#F3EFE9]/10 bg-[#15171B]">
         <button
           type="button"
           disabled={cursor === 0}

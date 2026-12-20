@@ -80,28 +80,28 @@ export function VaultScreen({ onBack }: { onBack: () => void }) {
             placeholder="Label (optional)"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            className="rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
+            className="w-full min-w-0 rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
           />
           <input
             type="text"
             placeholder="Site or app"
             value={site}
             onChange={(e) => setSite(e.target.value)}
-            className="rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
+            className="w-full min-w-0 rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
           />
           <input
             type="text"
             placeholder="Username or email"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
+            className="w-full min-w-0 rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
           />
           <input
             type="password"
             placeholder="Password"
             value={secret}
             onChange={(e) => setSecret(e.target.value)}
-            className="rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
+            className="w-full min-w-0 rounded-xl bg-[#0B0C0E] border border-[#F3EFE9]/15 px-3 py-2 text-[14px] text-[#F3EFE9] placeholder:text-[#8C867F]"
           />
         </div>
         <button
@@ -124,7 +124,7 @@ export function VaultScreen({ onBack }: { onBack: () => void }) {
               return (
                 <div
                   key={item.id}
-                  className="p-3 rounded-xl bg-[#0B0C0E]/60 border border-[#F3EFE9]/10 flex items-center gap-3"
+                  className="p-3 rounded-xl bg-[#0B0C0E]/60 border border-[#F3EFE9]/10 flex items-center gap-3 overflow-hidden min-w-0"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="text-[14px] font-semibold text-[#F3EFE9] truncate">
@@ -133,7 +133,7 @@ export function VaultScreen({ onBack }: { onBack: () => void }) {
                     <div className="text-[12px] text-[#B0AAA2] truncate">
                       {item.username} · {item.appOrSite}
                     </div>
-                    <div className="text-[12px] font-mono-code text-[#FFC48A] mt-0.5">
+                    <div className="text-[12px] font-mono-code text-[#FFC48A] mt-0.5 break-all">
                       {shown ? item.secret : '••••••••••••'}
                     </div>
                   </div>
@@ -141,7 +141,7 @@ export function VaultScreen({ onBack }: { onBack: () => void }) {
                     type="button"
                     aria-label={shown ? 'Hide password' : 'Reveal password'}
                     onClick={() => setRevealedId(shown ? null : item.id)}
-                    className="p-2 rounded-lg text-[#B0AAA2] hover:bg-[#1C1F24] cursor-pointer"
+                    className="shrink-0 p-2 rounded-lg text-[#B0AAA2] hover:bg-[#1C1F24] cursor-pointer"
                   >
                     {shown ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -149,7 +149,7 @@ export function VaultScreen({ onBack }: { onBack: () => void }) {
                     type="button"
                     aria-label={`Delete ${item.label}`}
                     onClick={() => persist(entries.filter((e) => e.id !== item.id))}
-                    className="p-2 rounded-lg text-[#FF8A8A] hover:bg-[#1C1F24] cursor-pointer"
+                    className="shrink-0 p-2 rounded-lg text-[#FF8A8A] hover:bg-[#1C1F24] cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
