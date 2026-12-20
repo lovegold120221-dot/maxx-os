@@ -1,0 +1,6 @@
+{
+  "name": "Max OS",
+  "description": "A calm dark voice assistant with safety rules, Max Studio (draw, 3D, documents, sheets, slides), Max Browser, Code workspace, Vault, Notes, and diagnostics.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

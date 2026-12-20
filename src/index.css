@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space_grotesk.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains_mono.ttf") format("truetype");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --max-ink: #0B0C0E;
+  --max-surface: #15171B;
+  --max-menu: #1C1F24;
+  --max-surface-high: #2A2E35;
+  --max-hairline: rgba(243, 239, 233, 0.12);
+  --max-text: #F3EFE9;
+  --max-text-secondary: #B0AAA2;
+  --max-text-tertiary: #8C867F;
+  --max-ember: #FF8A3D;
+  --max-amber: #FFC48A;
+  --max-rose: #E2557A;
+  --max-magenta: #D9468F;
+  --max-violet: #8A3FA0;
+  --max-error: #FF8A8A;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--max-ink);
+  color: var(--max-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.max-card {
+  background-color: var(--max-surface);
+  border: 1px solid var(--max-hairline);
+  border-radius: 18px;
+}
+
+.max-menu {
+  background-color: var(--max-menu);
+  border: 1px solid var(--max-hairline);
+  border-radius: 18px;
+}
+
+/* Custom calm dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 239, 233, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 239, 233, 0.24);
+}
